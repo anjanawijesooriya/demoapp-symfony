@@ -2,8 +2,20 @@
 
 {% block body %}
 
-<h1>Welcome to Home Page!</h1>
+    <h1>Welcome to Home Page!</h1>
 
-<a href="{{ path('product_index') }}">Products</a>
+    {% if app.user %}
+        <p>
+            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+        </p>
+        <a href="{{ path('product_index') }}">Products</a>
+
+    {% else %}
+        <p>
+            You are not logged in. <a href="{{ path('app_login') }}">Login</a>
+            or
+            <a href="{{ path('app_register') }}">Register</a>
+        </p>
+    {% endif %}
 
 {% endblock %}
